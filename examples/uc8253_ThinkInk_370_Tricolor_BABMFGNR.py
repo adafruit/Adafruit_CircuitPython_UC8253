@@ -5,16 +5,22 @@
 
 """Simple test script for 3.7" 240x416 tricolor display (ThinkInk_370_Tricolor_BABMFGNR)."""
 
+import sys
 import time
 
 import board
 import busio
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_uc8253
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # This pinout works on a MagTag with the newer screen and may need to be altered for other boards.
 spi = busio.SPI(board.EPD_SCK, board.EPD_MOSI)  # Uses SCK and MOSI
